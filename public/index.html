@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <audio id="msgSound" src="message.wav" preload="auto"></audio>
+
+<div class="chat-container">
+    <div id="typing" class="typing"></div>
+    <div class="chat-header">
+        <h2>Nyx Chat</h2>
+    </div>
+
+    <ul id="messages" class="messages"></ul>
+
+    <form id="form" class="input-area">
+
+<button type="button" id="attachBtn" class="attach-btn">📎</button>
+
+<input id="fileInput" type="file" hidden>
+
+<input id="input" placeholder="Write a message..." autocomplete="off"/>
+
+<button type="submit" class="send-btn">➤</button>
+
+</form>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+background:#0e1621;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* Chat container */
+
+.chat-container{
+width:100%;
+max-width:600px;
+height:100vh;
+background:#17212b;
+display:flex;
+flex-direction:column;
+overflow:hidden;
+box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* Header */
+
+.chat-header{
+background:#242f3d;
+padding:15px;
+color:white;
+font-size:18px;
+}
+
+/* Messages area */
+
+.messages{
+flex:1;
+list-style:none;
+padding:15px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+/* Base bubble */
+
+.messages li{
+position:relative;
+max-width:70%;
+word-wrap:break-word;
+padding:10px 14px;
+border-radius:12px;
+font-size:14px;
+color:white;
+box-shadow:0 1px 2px rgba(31, 31, 31, 0.25);
+}
+
+/* Received bubble */
+
+.messages li.received{
+background:#223241;   /* slightly lighter than background */
+color:white;
+align-self:flex-start;
+}
+
+/* Tail */
+
+.messages li.received::after{
+content:"";
+position:absolute;
+left:-6px;
+bottom:0;
+width:0;
+height:0;
+border-top:6px solid transparent;
+border-bottom:6px solid #223241;
+border-right:6px solid #223241;
+}
+
+/* Sent bubble */
+
+.messages li.sent{
+background:#3a6ea5;   /* slightly brighter blue */
+color:white;
+align-self:flex-end;
+}
+
+/* Tail */
+
+.messages li.sent::after{
+content:"";
+position:absolute;
+right:-6px;
+bottom:0;
+width:0;
+height:0;
+border-top:6px solid transparent;
+border-bottom:6px solid #3a6ea5;
+border-left:6px solid #3a6ea5;
+}
+
+/* Input area */
+
+.input-area{
+display:flex;
+align-items:center;
+padding:10px;
+background:#242f3d;
+gap:8px;
+position:sticky;
+bottom:0;
+}
+
+/* Text input */
+
+.input-area input{
+flex:1;
+border:none;
+outline:none;
+padding:10px;
+border-radius:20px;
+background:#17212b;
+color:white;
+}
+
+.input-area input::placeholder{
+color:#9aa6b2;
+}
+
+/* Attachment button */
+
+.attach-btn{
+background:none;
+border:none;
+color:white;
+font-size:20px;
+cursor:pointer;
+}
+
+/* Send button */
+
+.send-btn{
+border:none;
+background:#2b5278;
+color:white;
+width:36px;
+height:36px;
+border-radius:50%;
+cursor:pointer;
+font-size:16px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.messages b{
+color:white;
+}
+
+@media (max-width:600px){
+
+.chat-container{
+max-width:100%;
+height:100vh;
+border-radius:0;
+}
+
+.chat-header{
+font-size:16px;
+padding:12px;
+}
+
+.messages{
+padding:10px;
+}
+
+.input-area input{
+font-size:16px;
+}
+
+}
+
